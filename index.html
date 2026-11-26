@@ -1,0 +1,236 @@
+
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#142923">
+    <title>BREATHE AGAIN | دوباره نفس بکش</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <!-- صفحه شروع -->
+    <div id="start-screen" class="screen">
+        <div class="hero">
+            <div class="logo">🌿 BREATHE AGAIN</div>
+            <p class="eyebrow">شهر به تو نیاز دارد</p>
+            <h1>هر تصمیم،<br>هوای شهر را تغییر می‌دهد.</h1>
+            <p class="intro">
+                شهر تو درگیر بحران آلودگی هواست.
+                آیا می‌توانی دوباره هوای پاک را به شهر برگردانی؟
+            </p>
+            <button id="start-button" class="primary-button">
+                شروع مأموریت
+                <span>←</span>
+            </button>
+            <p class="footer-note">یک بازی مدیریتی درباره آینده شهر</p>
+        </div>
+    </div>
+
+    <!-- صفحه اصلی بازی -->
+    <main id="game-screen" class="screen hidden">
+
+        <header class="topbar">
+            <div class="logo">🌿 BREATHE AGAIN</div>
+            <div id="day-label">روز ۱ از ۳</div>
+        </header>
+
+        <!-- شاخص‌های شهر -->
+        <section class="dashboard">
+
+            <div class="stat">
+                <span>🌬️ کیفیت هوا</span>
+                <strong id="air-value">۴۰</strong>
+            </div>
+
+            <div class="stat">
+                <span>❤️ سلامت شهروندان</span>
+                <strong id="health-value">۶۵</strong>
+            </div>
+
+            <div class="stat">
+                <span>💰 وضعیت اقتصادی</span>
+                <strong id="economy-value">۷۵</strong>
+            </div>
+
+            <div class="stat">
+                <span>😊 رضایت شهروندان</span>
+                <strong id="satisfaction-value">۶۰</strong>
+            </div>
+
+            <div class="stat budget">
+                <span>🏦 بودجه شهرداری</span>
+                <strong id="budget-value">۶۰</strong>
+            </div>
+
+        </section>
+
+        <!-- نقشه شهر -->
+        <section class="city-section">
+
+            <div class="section-heading">
+                <div>
+                    <p class="eyebrow">شهر تحت مدیریت شما</p>
+                    <h2>به شهر آریا خوش آمدید</h2>
+                </div>
+
+                <span class="city-status">● هشدار آلودگی هوا</span>
+            </div>
+
+            
+
+
+
+<div id="city-map" class="city-map game-city-map">
+
+    <!-- خیابان‌ها -->
+    <div class="city-road road-horizontal"></div>
+    <div class="city-road road-vertical"></div>
+
+    <!-- کارخانه -->
+    <div class="district factory" data-district="factory">
+        <div class="scene-buildings">
+            <span>🏭</span>
+            <span>🏭</span>
+            <span>🏢</span>
+            <span class="factory-smoke">💨</span>
+            <span class="factory-smoke">💨</span>
+        </div>
+        <div class="scene-label">
+            <strong>منطقه صنعتی</strong>
+            <small>فعالیت کارخانه‌ها</small>
+        </div>
+    </div>
+
+    <!-- ترافیک -->
+    <div class="district traffic" data-district="traffic">
+        <div class="scene-buildings">
+            <span class="traffic-car">🚗</span>
+            <span class="traffic-car">🚕</span>
+            <span class="traffic-car">🚙</span>
+        </div>
+        <div class="scene-label">
+            <strong>منطقه پرتردد</strong>
+            <small>ترافیک شهری و حمل‌ونقل</small>
+        </div>
+    </div>
+
+    <!-- مسکونی -->
+    <div class="district residential" data-district="residential">
+        <div class="scene-buildings">
+            <span>🏠</span>
+            <span>🏘️</span>
+            <span>🏢</span>
+        </div>
+        <div class="scene-label">
+            <strong>منطقه مسکونی</strong>
+            <small>زندگی شهروندان</small>
+        </div>
+        <div class="citizen-warning">⚠️ هشدار آلودگی هوا</div>
+    </div>
+
+    <!-- پارک -->
+    <div class="district green" data-district="green">
+        <div class="scene-buildings">
+            <span>🌳</span>
+            <span>🌲</span>
+            <span>🌳</span>
+        </div>
+        <div class="scene-label">
+            <strong>پارک مرکزی</strong>
+            <small>فضای سبز شهر</small>
+        </div>
+    </div>
+
+    <!-- لایه آلودگی روی شهر -->
+    <div id="pollution-overlay" class="pollution-overlay"></div>
+
+    <!-- وضعیت هوا -->
+    <div id="air-condition" class="air-condition clean">
+        <span id="air-icon">☀️</span>
+        <span id="air-condition-text">هوای پاک</span>
+    </div>
+
+    <div class="city-name">شهر آریا</div>
+
+</div>
+
+
+
+
+        </section>
+
+        <!-- اقدامات مدیریتی -->
+        <section class="actions-section">
+
+            <div class="section-heading">
+                <div>
+                    <p class="eyebrow">مدیریت بحران</p>
+                    <h2>اقدامات خود را انتخاب کنید</h2>
+                </div>
+
+                <span id="selection-count">۰ از ۲ انتخاب شده</span>
+            </div>
+
+            <div id="action-cards" class="action-cards"></div>
+
+            <button id="resolve-button" class="primary-button" disabled>
+                اجرای تصمیم‌ها ←
+            </button>
+
+        </section>
+        
+<section id="report-section" class="report-section hidden">
+    <p class="eyebrow">گزارش عملکرد شهرداری</p>
+    <h2 id="report-title">گزارش روز اول</h2>
+
+    <p id="report-description"></p>
+
+    <div id="report-actions"></div>
+
+    <div class="report-stats">
+        <div>کیفیت هوا: <strong id="report-air"></strong></div>
+        <div>سلامت: <strong id="report-health"></strong></div>
+        <div>اقتصاد: <strong id="report-economy"></strong></div>
+        <div>رضایت: <strong id="report-satisfaction"></strong></div>
+        <div>هزینه: <strong id="report-cost"></strong></div>
+    </div>
+
+    <button id="next-day-button" class="primary-button">
+        ورود به روز بعد ←
+    </button>
+</section>
+
+<section id="result-section" class="report-section hidden">
+    <p class="eyebrow">پایان مأموریت</p>
+    <h2>سرنوشت شهر آریا</h2>
+    <p>تصمیم‌های شما آینده شهر را رقم زدند.</p>
+    <h1 id="final-score"></h1>
+    <p id="final-rank"></p>
+    <button id="restart-button" class="primary-button">
+        شروع دوباره
+    </button>
+</section>
+
+<section id="result-section" class="result-section hidden">
+    <h2>نتیجه نهایی مدیریت شهر</h2>
+
+    <div id="final-score">۰</div>
+
+    <p id="final-rank"></p>
+
+    <button id="restart-button" class="primary-button">
+        شروع دوباره بازی
+    </button>
+</section>
+    </main>
+
+    <script src="js/state.js"></script>
+    <script src="js/actions.js"></script>
+    <script src="js/events.js"></script>
+    <script src="js/game.js"></script>
+    <script src="js/main.js"></script>
+
+</body>
+</html>

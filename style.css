@@ -1,0 +1,1322 @@
+
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap');
+
+:root {
+    --bg: #101d19;
+    --panel: #1b2c25;
+    --panel-light: #263b31;
+    --green: #a8d977;
+    --green-dark: #527c49;
+    --cream: #f0f0dc;
+    --muted: #aab8aa;
+    --red: #e57b66;
+    --yellow: #e7c66e;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Inter', sans-serif;
+    background: var(--bg);
+    color: var(--cream);
+    min-height: 100vh;
+}
+
+button {
+    font-family: inherit;
+    cursor: pointer;
+    border: none;
+}
+
+.screen {
+    min-height: 100vh;
+}
+
+.hidden {
+    display: none !important;
+}
+
+/* START SCREEN */
+
+#start-screen {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 30px;
+    background:
+        radial-gradient(circle at 75% 25%, #34563b 0%, transparent 35%),
+        radial-gradient(circle at 20% 80%, #253e31 0%, transparent 35%),
+        var(--bg);
+    text-align: center;
+}
+
+.hero {
+    max-width: 700px;
+    animation: fadeIn 1s ease;
+}
+
+.logo {
+    font-size: 20px;
+    font-weight: 800;
+    letter-spacing: 2px;
+    color: var(--green);
+    margin-bottom: 55px;
+}
+
+.eyebrow {
+    color: var(--green);
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 3px;
+    margin-bottom: 18px;
+}
+
+.hero h1 {
+    font-size: clamp(42px, 7vw, 76px);
+    line-height: 1.12;
+    font-weight: 800;
+    margin-bottom: 24px;
+    letter-spacing: -3px;
+}
+
+.intro {
+    color: var(--muted);
+    font-size: 16px;
+    line-height: 1.8;
+    max-width: 430px;
+    margin: 0 auto 38px;
+}
+
+.primary-button {
+    background: var(--green);
+    color: #17251d;
+    font-size: 13px;
+    font-weight: 800;
+    letter-spacing: 1px;
+    padding: 18px 30px;
+    border-radius: 10px;
+    transition: 0.2s;
+}
+
+.primary-button:hover:not(:disabled) {
+    background: #c5ee91;
+    transform: translateY(-3px);
+}
+
+.primary-button span {
+    margin-left: 20px;
+    font-size: 18px;
+}
+
+.primary-button:disabled {
+    opacity: 0.4;
+    cursor: not-allowed;
+}
+
+.footer-note {
+    margin-top: 65px;
+    font-size: 10px;
+    letter-spacing: 3px;
+    color: #728477;
+}
+
+/* GAME SCREEN */
+
+#game-screen {
+    max-width: 1250px;
+    margin: auto;
+    padding: 30px 35px 60px;
+}
+
+.topbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding-bottom: 22px;
+    border-bottom: 1px solid #314239;
+}
+
+.topbar .logo {
+    margin: 0;
+    font-size: 17px;
+}
+
+#day-label {
+    background: var(--panel-light);
+    color: var(--green);
+    padding: 10px 18px;
+    border-radius: 8px;
+    font-size: 12px;
+    font-weight: 700;
+}
+
+/* DASHBOARD */
+
+.dashboard {
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    gap: 12px;
+    margin: 25px 0 40px;
+}
+
+.stat {
+    background: var(--panel);
+    border: 1px solid #304238;
+    border-radius: 12px;
+    padding: 17px;
+    display: flex;
+    flex-direction: column;
+    gap: 13px;
+}
+
+.stat span {
+    font-size: 11px;
+    color: var(--muted);
+}
+
+.stat strong {
+    font-size: 27px;
+    color: var(--cream);
+}
+
+.stat.budget strong {
+    color: var(--green);
+}
+
+/* SECTION HEADINGS */
+
+.section-heading {
+    display: flex;
+    justify-content: space-between;
+    align-items: end;
+    margin-bottom: 20px;
+    gap: 15px;
+}
+
+.section-heading h2 {
+    font-size: 24px;
+}
+
+.city-status {
+    color: var(--red);
+    font-size: 10px;
+    font-weight: 800;
+    letter-spacing: 1px;
+}
+
+/* CITY MAP */
+
+.city-map {
+    min-height: 330px;
+    background:
+        linear-gradient(135deg, #597d54, #385d47);
+    border: 5px solid #263b31;
+    border-radius: 18px;
+    padding: 28px;
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 16px;
+    position: relative;
+    overflow: hidden;
+    margin-bottom: 45px;
+}
+
+.city-map::before {
+    content: "";
+    position: absolute;
+    width: 100%;
+    height: 18px;
+    background: #b3aa83;
+    top: 50%;
+    left: 0;
+    transform: translateY(-50%);
+    opacity: 0.7;
+}
+
+.city-map::after {
+    content: "";
+    position: absolute;
+    width: 18px;
+    height: 100%;
+    background: #b3aa83;
+    left: 50%;
+    top: 0;
+    transform: translateX(-50%);
+    opacity: 0.7;
+}
+
+.district {
+    z-index: 1;
+    min-height: 120px;
+    border: 2px solid rgba(255,255,255,0.2);
+    border-radius: 14px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    gap: 10px;
+    font-size: 37px;
+    transition: 0.3s;
+}
+
+.district span {
+    font-size: 11px;
+    font-weight: 700;
+    color: white;
+}
+
+.factory {
+    background: #8b6550;
+}
+
+.traffic {
+    background: #6b7772;
+}
+
+.residential {
+    background: #778e67;
+}
+
+.green {
+    background: #397a4c;
+}
+
+.district:hover {
+    transform: scale(1.03);
+}
+
+/* ACTION CARDS */
+
+.actions-section {
+    margin-top: 20px;
+}
+
+#selection-count {
+    color: var(--green);
+    font-size: 12px;
+    font-weight: 700;
+}
+
+.action-cards {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 15px;
+    margin-bottom: 25px;
+}
+
+.action-card {
+    background: var(--panel);
+    border: 2px solid #304238;
+    border-radius: 12px;
+    padding: 20px;
+    text-align: left;
+    color: var(--cream);
+    transition: 0.2s;
+    cursor: pointer;
+}
+
+.action-card:hover {
+    border-color: var(--green);
+    transform: translateY(-3px);
+}
+
+.action-card.selected {
+    border-color: var(--green);
+    background: #304b36;
+}
+
+.action-card:disabled {
+    opacity: 0.35;
+    cursor: not-allowed;
+    transform: none;
+}
+
+.action-card .card-icon {
+    font-size: 28px;
+    margin-bottom: 15px;
+}
+
+.action-card h3 {
+    font-size: 15px;
+    margin-bottom: 8px;
+}
+
+.action-card p {
+    color: var(--muted);
+    font-size: 11px;
+    line-height: 1.7;
+    min-height: 38px;
+}
+
+.action-card .cost {
+    display: block;
+    color: var(--green);
+    font-size: 12px;
+    font-weight: 700;
+    margin-top: 15px;
+}
+
+#resolve-button {
+    width: 100%;
+    margin-top: 5px;
+}
+
+/* ANIMATION */
+
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(15px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* RESPONSIVE */
+
+@media (max-width: 800px) {
+    .dashboard {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .stat.budget {
+        grid-column: span 2;
+    }
+
+    .action-cards {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+@media (max-width: 500px) {
+    #game-screen {
+        padding: 20px 15px 40px;
+    }
+
+    .hero h1 {
+        letter-spacing: -2px;
+    }
+
+    .dashboard {
+        gap: 8px;
+    }
+
+    .stat {
+        padding: 12px;
+    }
+
+    .stat strong {
+        font-size: 22px;
+    }
+
+    .action-cards {
+        grid-template-columns: 1fr;
+    }
+
+    .city-map {
+        padding: 15px;
+        min-height: 280px;
+        gap: 12px;
+    }
+
+    .district {
+        min-height: 100px;
+        font-size: 29px;
+    }
+
+    .section-heading h2 {
+        font-size: 19px;
+    }
+}
+
+/* PERSIAN / RTL SUPPORT */
+
+body {
+    direction: rtl;
+    text-align: right;
+    font-family: Tahoma, Arial, sans-serif;
+}
+
+.hero {
+    direction: rtl;
+}
+
+.hero h1 {
+    letter-spacing: -1px;
+    line-height: 1.6;
+}
+
+.logo {
+    direction: ltr;
+    text-align: center;
+}
+
+.primary-button span {
+    margin-left: 0;
+    margin-right: 20px;
+}
+
+.action-card {
+    text-align: right;
+}
+
+.section-heading {
+    direction: rtl;
+}
+
+.topbar {
+    direction: rtl;
+}
+
+.stat {
+    text-align: right;
+}
+
+#day-label {
+    direction: rtl;
+}
+
+.city-map {
+    direction: rtl;
+}
+
+.report-section {
+    background: var(--panel);
+    border: 1px solid #405447;
+    border-radius: 16px;
+    padding: 28px;
+    margin-top: 25px;
+    animation: fadeIn 0.4s ease;
+}
+
+.report-section h2 {
+    margin-bottom: 15px;
+}
+
+.report-section p {
+    line-height: 2;
+    color: var(--muted);
+}
+
+.report-stats {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 12px;
+    margin: 25px 0;
+}
+
+.report-stats div {
+    background: var(--panel-light);
+    padding: 15px;
+    border-radius: 10px;
+    font-size: 13px;
+}
+
+.report-stats strong {
+    color: var(--green);
+    margin-right: 5px;
+}
+
+#report-actions {
+    margin-top: 15px;
+    color: var(--green);
+    line-height: 2.2;
+}
+
+#final-score {
+    color: var(--green);
+    font-size: 55px;
+    margin: 25px 0;
+}
+
+@media (max-width: 500px) {
+    .report-stats {
+        grid-template-columns: 1fr;
+    }
+}
+.result-section {
+    max-width: 700px;
+    margin: 60px auto;
+    padding: 40px 25px;
+    text-align: center;
+    background: var(--panel);
+    border: 1px solid #405447;
+    border-radius: 20px;
+    animation: fadeIn 0.5s ease;
+}
+
+.result-section h2 {
+    color: var(--cream);
+    margin-bottom: 20px;
+}
+
+#final-score {
+    color: var(--green);
+    font-size: 65px;
+    font-weight: bold;
+    margin: 25px 0;
+}
+
+#final-rank {
+    color: var(--cream);
+    font-size: 18px;
+    line-height: 2;
+    margin-bottom: 30px;
+}
+
+#restart-button {
+    margin: 0 auto;
+}
+
+/* ==============================
+   BREATHE AGAIN - CITY MAP
+================================ */
+
+.city-map {
+    position: relative;
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 18px;
+    padding: 28px;
+    margin-top: 20px;
+    min-height: 360px;
+    overflow: hidden;
+
+    background-color: #dce8d8;
+    background-image:
+        linear-gradient(
+            90deg,
+            transparent 48%,
+            #c4d2c0 48%,
+            #c4d2c0 52%,
+            transparent 52%
+        ),
+        linear-gradient(
+            transparent 48%,
+            #c4d2c0 48%,
+            #c4d2c0 52%,
+            transparent 52%
+        );
+
+    border: 5px solid #344d3c;
+    border-radius: 20px;
+}
+
+/* District cards */
+
+.city-map .district {
+    position: relative;
+    z-index: 1;
+
+    display: flex;
+    align-items: center;
+    gap: 14px;
+
+    min-height: 135px;
+    padding: 20px;
+
+    border: 2px solid rgba(255,255,255,0.7);
+    border-radius: 16px;
+
+    box-shadow: 0 5px 12px rgba(30, 50, 35, 0.12);
+
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.city-map .district:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 9px 18px rgba(30, 50, 35, 0.18);
+}
+
+/* District colors */
+
+.city-map .factory {
+    background: #e6c7b5;
+    color: #593d32;
+}
+
+.city-map .traffic {
+    background: #f2dfad;
+    color: #66502b;
+}
+
+.city-map .residential {
+    background: #c9d8ed;
+    color: #354d70;
+}
+
+.city-map .green {
+    background: #b9d8b8;
+    color: #315c3c;
+}
+
+/* Icons */
+
+.district-icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    width: 65px;
+    height: 65px;
+    flex-shrink: 0;
+
+    background: rgba(255,255,255,0.55);
+    border-radius: 16px;
+
+    font-size: 35px;
+}
+
+/* Text */
+
+.district-info h3 {
+    margin: 0 0 8px;
+    font-size: 16px;
+    font-weight: bold;
+}
+
+.district-status {
+    display: block;
+    font-size: 12px;
+    opacity: 0.8;
+}
+
+.district-number {
+    position: absolute;
+    left: 12px;
+    top: 10px;
+
+    font-size: 11px;
+    opacity: 0.5;
+    direction: ltr;
+}
+
+/* Mobile */
+
+@media (max-width: 600px) {
+    .city-map {
+        grid-template-columns: 1fr;
+        padding: 16px;
+        gap: 12px;
+    }
+
+    .city-map .district {
+        min-height: 110px;
+    }
+}
+
+/* ==================================
+   BREATHE AGAIN - GAME CITY MAP
+================================== */
+
+.game-city-map {
+    position: relative;
+    width: 100%;
+    min-height: 540px;
+    overflow: hidden;
+    isolation: isolate;
+
+    border: 8px solid #344e3c;
+    border-radius: 24px;
+
+    background-color: #a9c99c;
+
+    background-image:
+        radial-gradient(circle at 15% 20%, #c5d9a9 0 3px, transparent 4px),
+        radial-gradient(circle at 75% 80%, #91b987 0 4px, transparent 5px),
+        radial-gradient(circle at 45% 65%, #c5d9a9 0 3px, transparent 4px);
+
+    box-shadow: 0 15px 35px rgba(0,0,0,.25);
+}
+
+/* Roads */
+
+.game-city-map .city-road {
+    position: absolute;
+    z-index: 0;
+    background: #b8b6a0;
+    border: 5px solid #d9d5bd;
+}
+
+.game-city-map .road-horizontal {
+    width: 100%;
+    height: 76px;
+    top: 50%;
+    left: 0;
+    transform: translateY(-50%);
+    border-left: 0;
+    border-right: 0;
+}
+
+.game-city-map .road-vertical {
+    width: 76px;
+    height: 100%;
+    left: 50%;
+    top: 0;
+    transform: translateX(-50%);
+    border-top: 0;
+    border-bottom: 0;
+}
+
+/* Road markings */
+
+.game-city-map .road-horizontal::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    right: 0;
+    top: 50%;
+    border-top: 3px dashed #f5f0d8;
+}
+
+.game-city-map .road-vertical::after {
+    content: "";
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    left: 50%;
+    border-left: 3px dashed #f5f0d8;
+}
+
+/* Districts */
+
+.game-city-map .district {
+    position: absolute;
+    z-index: 1;
+
+    width: 40%;
+    height: 37%;
+
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+
+    border: 0;
+    border-radius: 24px;
+
+    box-shadow: none;
+    transition: transform .25s ease, filter .25s ease;
+}
+
+.game-city-map .district:hover {
+    transform: scale(1.04);
+    filter: brightness(1.08);
+}
+
+/* District positions */
+
+.game-city-map .factory {
+    top: 6%;
+    right: 5%;
+    background: #d9b69c;
+}
+
+.game-city-map .traffic {
+    top: 6%;
+    left: 5%;
+    background: #e8d49a;
+}
+
+.game-city-map .residential {
+    bottom: 6%;
+    right: 5%;
+    background: #a9c4d9;
+}
+
+.game-city-map .green {
+    bottom: 6%;
+    left: 5%;
+    background: #85b77f;
+}
+
+/* Buildings and objects */
+
+.scene-buildings {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+    min-height: 75px;
+}
+
+.scene-buildings span {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-size: clamp(28px, 4vw, 48px);
+    filter: drop-shadow(0 5px 2px rgba(0,0,0,.15));
+    animation: cityFloat 3s ease-in-out infinite;
+}
+
+.scene-buildings span:nth-child(2) {
+    animation-delay: .4s;
+}
+
+.scene-buildings span:nth-child(3) {
+    animation-delay: .8s;
+}
+
+@keyframes cityFloat {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-5px); }
+}
+
+/* Labels */
+
+.game-city-map .scene-label {
+    text-align: center;
+    color: #263b2c;
+}
+
+.game-city-map .scene-label strong {
+    display: block;
+    font-size: 15px;
+    margin-bottom: 6px;
+}
+
+.game-city-map .scene-label small {
+    font-size: 11px;
+    opacity: .8;
+}
+
+/* City name */
+
+.city-name {
+    position: absolute;
+    z-index: 2;
+    bottom: 12px;
+    left: 50%;
+    transform: translateX(-50%);
+
+    padding: 7px 18px;
+    border-radius: 20px;
+
+    background: #344e3c;
+    color: white;
+    font-size: 12px;
+}
+
+/* Mobile */
+
+@media (max-width: 600px) {
+    .game-city-map {
+        min-height: 620px;
+        border-width: 5px;
+    }
+
+    .game-city-map .district {
+        width: 43%;
+        height: 35%;
+    }
+
+    .game-city-map .road-horizontal {
+        height: 55px;
+    }
+
+    .game-city-map .road-vertical {
+        width: 55px;
+    }
+
+    .scene-buildings {
+        gap: 4px;
+    }
+
+    .scene-buildings span {
+        font-size: 27px;
+    }
+
+    .game-city-map .scene-label strong {
+        font-size: 12px;
+    }
+}
+
+/* ==================================
+   CITY VISUAL FEEDBACK
+================================== */
+
+/* Factory smoke animation */
+
+.factory-smoke {
+    display: inline-block;
+    animation: smokeRise 2s ease-in-out infinite;
+    transform-origin: bottom center;
+}
+
+.factory-smoke:nth-last-child(1) {
+    animation-delay: .7s;
+}
+
+@keyframes smokeRise {
+    0% {
+        transform: translateY(4px) scale(.9);
+        opacity: .9;
+    }
+
+    100% {
+        transform: translateY(-12px) scale(1.2);
+        opacity: .4;
+    }
+}
+
+/* Factory after industrial restriction */
+
+.factory.restricted .factory-smoke {
+    opacity: .12;
+    animation: none;
+    transform: translateY(-3px);
+    filter: grayscale(1);
+}
+
+.factory.restricted {
+    background: #c9d6b6 !important;
+    transition: background .8s ease;
+}
+
+/* Additional trees */
+
+.extra-tree {
+    animation: treeGrow .7s ease both;
+}
+
+@keyframes treeGrow {
+    0% {
+        transform: scale(.2);
+        opacity: 0;
+    }
+
+    100% {
+        transform: scale(1);
+        opacity: 1;
+    }
+}
+
+/* Green area transition */
+
+.green {
+    transition: background .8s ease;
+}
+
+/* ===================================
+   BREATHE AGAIN - CITY INTERACTIONS
+=================================== */
+
+/* Factory smoke */
+
+.factory-smoke {
+    display: inline-block;
+    animation: smokeRise 2s ease-in-out infinite;
+}
+
+.factory-smoke:nth-last-child(1) {
+    animation-delay: .7s;
+}
+
+@keyframes smokeRise {
+    0% {
+        transform: translateY(4px) scale(.9);
+        opacity: .9;
+    }
+
+    100% {
+        transform: translateY(-12px) scale(1.2);
+        opacity: .4;
+    }
+}
+
+.factory.restricted .factory-smoke {
+    opacity: .12;
+    animation: none;
+    filter: grayscale(1);
+}
+
+.factory.restricted {
+    background: #c9d6b6 !important;
+    transition: background .8s ease;
+}
+
+/* Extra trees */
+
+.extra-tree {
+    animation: treeGrow .7s ease both;
+}
+
+@keyframes treeGrow {
+    0% {
+        transform: scale(.2);
+        opacity: 0;
+    }
+
+    100% {
+        transform: scale(1);
+        opacity: 1;
+    }
+}
+
+/* Traffic management */
+
+.traffic-car {
+    transition: opacity .5s ease, transform .5s ease;
+}
+
+.traffic.traffic-managed .traffic-car:nth-child(2) {
+    opacity: .15;
+    transform: translateY(-12px) scale(.7);
+}
+
+.traffic.traffic-managed .traffic-car:nth-child(3) {
+    opacity: .15;
+    transform: translateY(-12px) scale(.7);
+}
+
+.traffic.traffic-managed {
+    background: #d7d9a9 !important;
+    transition: background .8s ease;
+}
+
+/* Public transport buses */
+
+.public-bus {
+    display: inline-block;
+    animation: busArrival .8s ease both;
+    filter: drop-shadow(0 4px 2px rgba(0,0,0,.15));
+}
+
+@keyframes busArrival {
+    0% {
+        transform: translateX(-25px);
+        opacity: 0;
+    }
+
+    100% {
+        transform: translateX(0);
+        opacity: 1;
+    }
+}
+
+/* Citizen warning */
+
+.citizen-warning {
+    display: none;
+    position: absolute;
+    bottom: 8px;
+    right: 8px;
+    left: 8px;
+
+    padding: 6px 8px;
+    border-radius: 9px;
+
+    background: rgba(160, 65, 45, .9);
+    color: white;
+
+    font-size: 10px;
+    text-align: center;
+}
+
+.residential.citizens-warned .citizen-warning {
+    display: block;
+    animation: warningAppear .5s ease both;
+}
+
+.residential.citizens-warned {
+    background: #d9c6a6 !important;
+    transition: background .8s ease;
+}
+
+@keyframes warningAppear {
+    from {
+        opacity: 0;
+        transform: translateY(8px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* Smooth district transitions */
+
+.game-city-map .district {
+    transition:
+        background .8s ease,
+        transform .25s ease,
+        filter .25s ease;
+}
+
+/* ====================================
+   AIR POLLUTION VISUAL SYSTEM
+==================================== */
+
+/* Base overlay */
+
+.game-city-map {
+    position: relative;
+    isolation: isolate;
+}
+
+.pollution-overlay {
+    position: absolute;
+    inset: 0;
+    z-index: 3;
+    pointer-events: none;
+    opacity: 0;
+
+    background:
+        radial-gradient(
+            ellipse at 30% 25%,
+            rgba(105, 112, 110, .25),
+            transparent 55%
+        ),
+        radial-gradient(
+            ellipse at 75% 65%,
+            rgba(90, 100, 100, .22),
+            transparent 60%
+        );
+
+    transition: opacity 1.2s ease;
+}
+
+/* Clean air */
+
+.game-city-map.air-clean {
+    filter: saturate(1.05);
+}
+
+.game-city-map.air-clean .pollution-overlay {
+    opacity: 0 !important;
+}
+
+/* Moderate pollution */
+
+.game-city-map.air-moderate .pollution-overlay {
+    background:
+        radial-gradient(
+            ellipse at 30% 25%,
+            rgba(115, 120, 110, .38),
+            transparent 60%
+        ),
+        radial-gradient(
+            ellipse at 75% 65%,
+            rgba(100, 110, 105, .35),
+            transparent 65%
+        ),
+        rgba(130, 135, 125, .18);
+
+    opacity: 1;
+}
+
+.game-city-map.air-moderate .district {
+    filter: saturate(.78);
+}
+
+/* Severe pollution */
+
+.game-city-map.air-severe .pollution-overlay {
+    background:
+        radial-gradient(
+            ellipse at 25% 25%,
+            rgba(75, 80, 80, .65),
+            transparent 65%
+        ),
+        radial-gradient(
+            ellipse at 75% 70%,
+            rgba(65, 75, 75, .62),
+            transparent 65%
+        ),
+        rgba(90, 95, 95, .48);
+
+    opacity: 1;
+    animation: pollutionMove 8s ease-in-out infinite alternate;
+}
+
+.game-city-map.air-severe .district {
+    filter: saturate(.48) brightness(.88);
+}
+
+@keyframes pollutionMove {
+    from {
+        background-position: 0% 0%;
+    }
+
+    to {
+        background-position: 100% 80%;
+    }
+}
+
+/* Air condition badge */
+
+.air-condition {
+    position: absolute;
+    z-index: 5;
+    top: 15px;
+    right: 15px;
+
+    display: flex;
+    align-items: center;
+    gap: 8px;
+
+    padding: 10px 16px;
+    border-radius: 25px;
+
+    font-size: 13px;
+    font-weight: bold;
+
+    box-shadow: 0 4px 12px rgba(0,0,0,.15);
+
+    transition: background .5s ease, color .5s ease;
+}
+
+.air-condition.clean {
+    background: #d5edc9;
+    color: #315c37;
+}
+
+.air-condition.moderate {
+    background: #f1dfad;
+    color: #76551c;
+}
+
+.air-condition.severe {
+    background: #a7473d;
+    color: white;
+    animation: severePulse 2s ease-in-out infinite;
+}
+
+#air-icon {
+    font-size: 18px;
+}
+
+@keyframes severePulse {
+    0%, 100% {
+        box-shadow: 0 4px 12px rgba(0,0,0,.15);
+    }
+
+    50% {
+        box-shadow: 0 0 18px rgba(180,65,50,.45);
+    }
+}
+
+/* Keep city name above overlay */
+
+.city-name {
+    z-index: 5;
+}
+
+/* Mobile */
+
+@media (max-width: 600px) {
+    .air-condition {
+        top: 10px;
+        right: 10px;
+        padding: 7px 11px;
+        font-size: 11px;
+    }
+}
