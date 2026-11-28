@@ -338,8 +338,8 @@ button {
 }
 
 .world-zone.traffic .world-pin {
-    left: 38.5%;
-    top: 30%;
+    left: 31.5%;
+    top: 26.5%;
 }
 
 .world-zone.residential .world-pin {
@@ -363,7 +363,7 @@ button {
     transform: scale(1.06);
 }
 
-/* --- Factory Smoke Plumes (aligned with SVG chimneys) --- */
+/* --- Factory Smoke Plumes (smoke.png anchored on factory.png chimneys) --- */
 
 .smoke-plumes {
     position: absolute;
@@ -373,109 +373,112 @@ button {
 
 .factory-smoke {
     position: absolute;
-    border-radius: 50%;
-    background: radial-gradient(circle at 40% 40%, rgba(180, 178, 174, 0.78) 0%, rgba(102, 100, 98, 0.72) 55%, rgba(120, 120, 120, 0) 100%);
-    filter: blur(1.5px);
-    animation: smokePlume 2.9s ease-out infinite;
+    display: block;
+    object-fit: contain;
+    transform-origin: 48% 95%;
+    pointer-events: none;
+    animation: smokePlume 3.4s ease-out infinite;
 }
 
-.smoke-a { left: 16%; top: 14%; width: 22px; height: 22px; }
-.smoke-b { left: 26%; top: 9%; width: 26px; height: 26px; animation-delay: 0.6s; }
-.smoke-c { left: 37%; top: 17%; width: 20px; height: 20px; animation-delay: 1.2s; }
-.smoke-d { left: 25%; top: 11%; width: 18px; height: 18px; animation-delay: 1.8s; }
-.smoke-e { left: 15%; top: 15%; width: 16px; height: 16px; animation-delay: 2.2s; }
+.smoke-a { left: 47.9%; bottom: 86.5%; width: 42px; height: 84px; }
+.smoke-b { left: 55.3%; bottom: 91.2%; width: 38px; height: 76px; animation-delay: 0.7s; }
+.smoke-c { left: 47.9%; bottom: 86.5%; width: 36px; height: 72px; animation-delay: 1.7s; }
 
 @keyframes smokePlume {
     0% {
-        transform: translate(0, 6px) scale(0.75);
-        opacity: 0.9;
+        transform: translateX(-50%) translateY(4px) scale(0.55);
+        opacity: 0;
     }
-    55% {
-        transform: translate(-10px, -22px) scale(1.45);
-        opacity: 0.55;
+    20% {
+        opacity: 0.88;
+    }
+    70% {
+        transform: translateX(-58%) translateY(-16px) scale(1.0);
+        opacity: 0.65;
     }
     100% {
-        transform: translate(-22px, -48px) scale(2.25);
+        transform: translateX(-65%) translateY(-28px) scale(1.18);
         opacity: 0;
     }
 }
 
 .factory.restricted .factory-smoke {
     opacity: 0.14 !important;
-    animation-duration: 6s;
-    background: radial-gradient(circle, rgba(226, 240, 232, 0.5) 20%, transparent 100%);
+    animation-duration: 6.5s;
+    filter: brightness(1.25) contrast(0.8);
 }
 
 .city-world:has(.factory.restricted) .filter-light {
     fill: #5ce877 !important;
 }
 
-/* --- Traffic Cars & Public Buses on Real Roads --- */
+/* --- Traffic Cars (taxi.png) & Public Buses (bus.png) on Real Roads --- */
 
 .traffic-car {
     position: absolute;
-    width: 40px;
-    height: 20px;
-    filter: drop-shadow(0 3px 3px rgba(0, 0, 0, 0.25));
+    width: 46px;
+    height: 28px;
+    filter: drop-shadow(0 4px 3px rgba(0, 0, 0, 0.34));
     transition: opacity 0.6s ease;
 }
 
+.traffic-car img,
 .traffic-car svg {
     width: 100%;
     height: 100%;
+    object-fit: contain;
+    display: block;
 }
 
-/* Main East-West avenue cars */
+/* Main East-West boulevard cars */
 .car-1 {
-    top: 45.6%;
+    top: 44.6%;
     left: 16%;
     animation: driveEastWest 14s linear infinite;
 }
 
 .car-2 {
-    top: 48.8%;
+    top: 48.2%;
     left: 72%;
     animation: driveWestEast 12s linear infinite;
 }
 
-/* Northern ring avenue car */
+/* Western East-West boulevard lane (visible asphalt, clear of park & factory) */
 .car-3 {
-    top: 22.8%;
-    left: 22%;
-    animation: driveRing 16s linear infinite;
+    top: 48.2%;
+    left: 14%;
+    animation: driveWestLeft 13s linear infinite;
 }
 
-/* North-South avenue car */
+/* Eastern section of East-West boulevard */
 .car-4 {
-    left: 48.6%;
-    top: 58%;
-    transform: rotate(90deg);
-    animation: driveNorthSouth 11s linear infinite;
+    top: 44.6%;
+    left: 56%;
+    animation: driveEastRight 11s linear infinite;
 }
 
 @keyframes driveEastWest {
-    0% { left: 10%; }
-    48% { left: 43%; }
-    52% { left: 54%; }
-    100% { left: 88%; }
+    0% { left: 8%; transform: scaleX(-1); }
+    48% { left: 42%; transform: scaleX(-1); }
+    52% { left: 54%; transform: scaleX(-1); }
+    100% { left: 86%; transform: scaleX(-1); }
 }
 
 @keyframes driveWestEast {
-    0% { left: 86%; transform: scaleX(-1); }
-    48% { left: 54%; transform: scaleX(-1); }
-    52% { left: 43%; transform: scaleX(-1); }
-    100% { left: 10%; transform: scaleX(-1); }
+    0% { left: 86%; transform: scaleX(1); }
+    48% { left: 54%; transform: scaleX(1); }
+    52% { left: 42%; transform: scaleX(1); }
+    100% { left: 8%; transform: scaleX(1); }
 }
 
-@keyframes driveRing {
-    0% { left: 14%; }
-    100% { left: 82%; }
+@keyframes driveWestLeft {
+    0% { left: 42%; transform: scaleX(1); }
+    100% { left: 8%; transform: scaleX(1); }
 }
 
-@keyframes driveNorthSouth {
-    0% { top: 58%; }
-    50% { top: 82%; }
-    100% { top: 58%; }
+@keyframes driveEastRight {
+    0% { left: 56%; transform: scaleX(-1); }
+    100% { left: 88%; transform: scaleX(-1); }
 }
 
 .traffic.traffic-managed .traffic-car.car-2,
@@ -495,58 +498,70 @@ button {
 /* Public Buses injected on main avenue */
 .public-bus {
     position: absolute;
-    top: 45.1%;
-    left: 31%;
-    width: 54px;
-    height: 24px;
+    top: 43.4%;
+    left: 28%;
+    width: 64px;
+    height: 41px;
     z-index: 4;
-    filter: drop-shadow(0 3px 4px rgba(0, 0, 0, 0.25));
-    animation: busCruise 18s ease-in-out infinite alternate;
+    filter: drop-shadow(0 4px 4px rgba(0, 0, 0, 0.34));
+    animation: busCruiseEast 16s ease-in-out infinite alternate;
 }
 
 .public-bus:nth-of-type(2) {
-    top: 48.5%;
+    top: 47.1%;
     left: 58%;
-    animation-delay: -6s;
+    animation: busCruiseWest 16s ease-in-out infinite alternate;
+    animation-delay: -5s;
 }
 
 .public-bus:nth-of-type(3) {
-    top: 22.3%;
-    left: 46%;
-    animation-delay: -11s;
+    top: 43.4%;
+    left: 58%;
+    animation: busCruiseEast 14s ease-in-out infinite alternate;
+    animation-delay: -9s;
 }
 
+.public-bus img,
 .public-bus svg {
     width: 100%;
     height: 100%;
+    object-fit: contain;
+    display: block;
 }
 
-@keyframes busCruise {
-    0% { transform: translateX(-28px); }
-    100% { transform: translateX(48px); }
+@keyframes busCruiseEast {
+    0% { transform: translateX(-24px) scaleX(-1); }
+    100% { transform: translateX(48px) scaleX(-1); }
+}
+
+@keyframes busCruiseWest {
+    0% { transform: translateX(36px) scaleX(1); }
+    100% { transform: translateX(-36px) scaleX(1); }
 }
 
 /* --- Extra Trees in Park Clearings --- */
 
 .extra-tree {
     position: absolute;
-    width: 36px;
-    height: 44px;
+    width: 58px;
+    height: 66px;
     z-index: 4;
     animation: treeGrow 0.65s cubic-bezier(0.22, 1, 0.36, 1) both;
 }
 
-.extra-tree:nth-of-type(1) { left: 19%; top: 44%; }
-.extra-tree:nth-of-type(2) { left: 32%; top: 54%; }
-.extra-tree:nth-of-type(3) { left: 66%; top: 24%; }
-.extra-tree:nth-of-type(4) { left: 78%; top: 42%; }
-.extra-tree:nth-of-type(5) { left: 48%; top: 14%; }
-.extra-tree:nth-of-type(6) { left: 84%; top: 68%; }
+.extra-tree:nth-of-type(1) { left: 16%; top: 38%; }
+.extra-tree:nth-of-type(2) { left: 31%; top: 48%; }
+.extra-tree:nth-of-type(3) { left: 65%; top: 20%; }
+.extra-tree:nth-of-type(4) { left: 77%; top: 38%; }
+.extra-tree:nth-of-type(5) { left: 46%; top: 10%; }
+.extra-tree:nth-of-type(6) { left: 82%; top: 62%; }
 
+.extra-tree img,
 .extra-tree svg {
     width: 100%;
     height: 100%;
-    filter: drop-shadow(0 3px 3px rgba(0, 0, 0, 0.2));
+    object-fit: contain;
+    filter: drop-shadow(0 5px 5px rgba(12, 30, 16, 0.34));
 }
 
 @keyframes treeGrow {
@@ -559,7 +574,7 @@ button {
 .citizen-warning {
     display: none;
     position: absolute;
-    top: 2%;
+    top: -5%;
     right: 6%;
     padding: 5px 12px;
     border-radius: 999px;
@@ -581,7 +596,7 @@ button {
     to { opacity: 1; transform: translateY(0); }
 }
 
-/* --- Dynamic Atmospheric Pollution Haze --- */
+/* --- Dynamic Atmospheric Pollution Haze (smog.png) & Clean Air CSS/SVG --- */
 
 .pollution-overlay {
     position: absolute;
@@ -589,23 +604,99 @@ button {
     z-index: 5;
     pointer-events: none;
     opacity: 0;
+    overflow: hidden;
     transition: opacity 1.2s ease, background 1.2s ease;
 }
 
+.smog-layer {
+    position: absolute;
+    width: 52%;
+    height: auto;
+    pointer-events: none;
+    opacity: 0;
+    transition: opacity 1.2s ease;
+}
+
+.smog-1 {
+    top: 10%;
+    left: 6%;
+    animation: smogDrift 22s ease-in-out infinite alternate;
+}
+
+.smog-2 {
+    top: 34%;
+    right: 4%;
+    width: 58%;
+    animation: smogDrift 28s ease-in-out infinite alternate-reverse;
+}
+
+.smog-3 {
+    bottom: 16%;
+    left: 24%;
+    width: 56%;
+    animation: smogDrift 25s ease-in-out infinite alternate;
+}
+
+@keyframes smogDrift {
+    from { transform: translateX(-24px); }
+    to { transform: translateX(24px); }
+}
+
+.clean-air-breeze {
+    position: absolute;
+    inset: 0;
+    z-index: 5;
+    pointer-events: none;
+    opacity: 0;
+    transition: opacity 1.2s ease;
+}
+
+.clean-air-breeze svg {
+    width: 100%;
+    height: 100%;
+}
+
+.breeze-stream {
+    stroke-dasharray: 180 260;
+    animation: breezeFlow 9s linear infinite;
+}
+
+.breeze-stream.stream-2 {
+    animation-duration: 12s;
+    animation-delay: -4s;
+}
+
+@keyframes breezeFlow {
+    from { stroke-dashoffset: 440; }
+    to { stroke-dashoffset: 0; }
+}
+
 .city-world.air-clean {
-    filter: saturate(1.06) brightness(1.02);
+    filter: saturate(1.06) brightness(1.03);
 }
 
 .city-world.air-clean .pollution-overlay {
     opacity: 0 !important;
 }
 
+.city-world.air-clean .smog-layer {
+    opacity: 0;
+}
+
+.city-world.air-clean .clean-air-breeze {
+    opacity: 1;
+}
+
 .city-world.air-moderate .pollution-overlay {
     background:
-        radial-gradient(ellipse at 28% 30%, rgba(126, 128, 118, 0.34), transparent 62%),
-        radial-gradient(ellipse at 74% 66%, rgba(108, 114, 108, 0.30), transparent 62%),
-        rgba(136, 140, 130, 0.15);
+        radial-gradient(ellipse at 28% 30%, rgba(126, 128, 118, 0.30), transparent 62%),
+        radial-gradient(ellipse at 74% 66%, rgba(108, 114, 108, 0.26), transparent 62%),
+        rgba(136, 140, 130, 0.14);
     opacity: 1;
+}
+
+.city-world.air-moderate .smog-layer {
+    opacity: 0.42;
 }
 
 .city-world.air-moderate .city-world-svg {
@@ -614,11 +705,15 @@ button {
 
 .city-world.air-severe .pollution-overlay {
     background:
-        radial-gradient(ellipse at 25% 25%, rgba(74, 77, 75, 0.62), transparent 65%),
-        radial-gradient(ellipse at 75% 70%, rgba(65, 70, 68, 0.58), transparent 65%),
-        rgba(88, 92, 88, 0.44);
+        radial-gradient(ellipse at 25% 25%, rgba(74, 77, 75, 0.56), transparent 65%),
+        radial-gradient(ellipse at 75% 70%, rgba(65, 70, 68, 0.52), transparent 65%),
+        rgba(88, 92, 88, 0.40);
     opacity: 1;
     animation: pollutionMove 10s ease-in-out infinite alternate;
+}
+
+.city-world.air-severe .smog-layer {
+    opacity: 0.85;
 }
 
 .city-world.air-severe .city-world-svg {

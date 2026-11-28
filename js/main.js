@@ -21,29 +21,10 @@ document.addEventListener("DOMContentLoaded", () => {
         warning: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 8a6 6 0 1 0-12 0c0 7-3 8-3 8h18s-3-1-3-8"/><path d="M10.3 20a2 2 0 0 0 3.4 0"/></svg>`
     };
 
-    const TREE_SVG = `<svg viewBox="0 0 46 56" aria-hidden="true">
-        <ellipse cx="25" cy="50" rx="14" ry="4.5" fill="rgba(16, 40, 20, 0.28)"/>
-        <rect x="20" y="34" width="6" height="16" rx="2.5" fill="#6b4a37"/>
-        <circle cx="23" cy="24" r="15" fill="#3a8140"/>
-        <circle cx="15" cy="21" r="10" fill="#4da24e"/>
-        <circle cx="30" cy="23" r="10" fill="#439045"/>
-        <circle cx="21" cy="14" r="10" fill="#68be62"/>
-        <circle cx="18" cy="12" r="5" fill="#89d67c" opacity="0.8"/>
-    </svg>`;
+    const TREE_CHINAR_HTML = `<img src="assets/nature/chinar_tree.png" alt="">`;
+    const TREE_SMALL_HTML = `<img src="assets/nature/small_tree.png" alt="">`;
 
-    const BUS_SVG = `<svg viewBox="0 0 68 30" aria-hidden="true">
-        <ellipse cx="34" cy="27" rx="28" ry="3.2" fill="rgba(0, 0, 0, 0.3)"/>
-        <rect x="4" y="5" width="58" height="19" rx="5" fill="#3fa36d" stroke="#18452c" stroke-width="2"/>
-        <rect x="6" y="18" width="54" height="3.5" rx="1" fill="#e6f2ea"/>
-        <rect x="16" y="2.5" width="22" height="3.5" rx="1.5" fill="#c9d6d0" stroke="#18452c" stroke-width="1"/>
-        <rect x="8" y="8" width="11" height="7" rx="1.5" fill="#bce6fa" stroke="#18452c" stroke-width="1"/>
-        <rect x="22" y="8" width="11" height="7" rx="1.5" fill="#bce6fa" stroke="#18452c" stroke-width="1"/>
-        <rect x="36" y="8" width="11" height="7" rx="1.5" fill="#bce6fa" stroke="#18452c" stroke-width="1"/>
-        <rect x="50" y="8" width="9" height="10" rx="2" fill="#d9f3ff" stroke="#18452c" stroke-width="1"/>
-        <rect x="50" y="6" width="8" height="2" rx="1" fill="#ffcf56"/>
-        <circle cx="16" cy="24" r="4" fill="#232a2d"/><circle cx="16" cy="24" r="1.8" fill="#b8c4c9"/>
-        <circle cx="48" cy="24" r="4" fill="#232a2d"/><circle cx="48" cy="24" r="1.8" fill="#b8c4c9"/>
-    </svg>`;
+    const BUS_HTML = `<img src="assets/vehicles/bus.png" alt="">`;
 
     // شروع بازی
     startButton.addEventListener("click", () => {
@@ -173,22 +154,22 @@ document.addEventListener("DOMContentLoaded", () => {
         const count = gameState.selectedActions.length;
 
         document.getElementById("selection-count").textContent =
-            `${count.toLocaleString("fa-IR")} از ۲ انتخاب شده`;
+            `${count.toLocaleString("fa-IR")} از ${gameState.maxActions.toLocaleString("fa-IR")} انتخاب شده`;
 
-        resolveButton.disabled = count === 0;
+        resolveButton.disabled = false;
     }
 
     // به‌روزرسانی نوارهای پیشرفت HUD
-    function updateStatBar(barId, statName, value) {
+    function updateStatBar(barId, statName, value, maxValue = 100) {
         const bar = document.getElementById(barId);
         const card = document.querySelector(`.stat[data-stat="${statName}"]`);
-        const clamped = Math.max(0, Math.min(100, value));
+        const pct = Math.max(0, Math.min(100, (value / maxValue) * 100));
 
         if (bar) {
-            bar.style.width = `${clamped}%`;
+            bar.style.width = `${pct}%`;
         }
         if (card) {
-            card.classList.toggle("is-crit", value < 35);
+            card.classList.toggle("is-crit", pct < 35);
         }
     }
 
@@ -210,13 +191,13 @@ document.addEventListener("DOMContentLoaded", () => {
             gameState.budget.toLocaleString("fa-IR");
 
         document.getElementById("day-label").textContent =
-            `روز ${gameState.day.toLocaleString("fa-IR")} از ۳`;
+            `روز ${gameState.day.toLocaleString("fa-IR")} از ${gameState.maxDays.toLocaleString("fa-IR")}`;
 
         updateStatBar("air-bar", "air", gameState.air);
         updateStatBar("health-bar", "health", gameState.health);
         updateStatBar("economy-bar", "economy", gameState.economy);
         updateStatBar("satisfaction-bar", "satisfaction", gameState.satisfaction);
-        updateStatBar("budget-bar", "budget", gameState.budget);
+        updateStatBar("budget-bar", "budget", gameState.budget, gameState.initialBudget || 200);
     }
 
     // به‌روزرسانی برچسب وضعیت مناطق
@@ -261,7 +242,7 @@ document.addEventListener("DOMContentLoaded", () => {
                 const tree = document.createElement("span");
 
                 tree.className = "extra-tree";
-                tree.innerHTML = TREE_SVG;
+                tree.innerHTML = i % 2 === 0 ? TREE_CHINAR_HTML : TREE_SMALL_HTML;
 
                 greenArea.appendChild(tree);
             }
@@ -304,7 +285,7 @@ document.addEventListener("DOMContentLoaded", () => {
                 const bus = document.createElement("span");
 
                 bus.className = "public-bus";
-                bus.innerHTML = BUS_SVG;
+                bus.innerHTML = BUS_HTML;
 
                 trafficBuildings.appendChild(bus);
             }
@@ -410,13 +391,8 @@ document.addEventListener("DOMContentLoaded", () => {
         }
     }
 
-    // اجرای اقدامات روزانه
+    // اجرای اقدامات روزانه (حتی با ۰ اقدام)
     resolveButton.addEventListener("click", () => {
-
-        if (gameState.selectedActions.length === 0) {
-            alert("ابتدا حداقل یک اقدام انتخاب کنید.");
-            return;
-        }
 
         hoveredActionId = null;
         const report = resolveDay();
@@ -443,7 +419,9 @@ document.addEventListener("DOMContentLoaded", () => {
                 : "امروز رویداد ویژه‌ای ثبت نشده است.";
 
         document.getElementById("report-actions").textContent =
-            `اقدامات انجام‌شده: ${report.actions.join("، ")}`;
+            report.actions.length > 0
+                ? `اقدامات انجام‌شده: ${report.actions.join("، ")}`
+                : "اقدامات انجام‌شده: هیچ اقدامی انتخاب نشد";
 
         setDeltaText("report-air", report.changes.air);
         setDeltaText("report-health", report.changes.health);
@@ -451,7 +429,7 @@ document.addEventListener("DOMContentLoaded", () => {
         setDeltaText("report-satisfaction", report.changes.satisfaction);
 
         document.getElementById("report-cost").textContent =
-            `${report.spent.toLocaleString("fa-IR")} واحد`;
+            `${report.spent.toLocaleString("fa-IR")} واحد (باقی‌مانده: ${gameState.budget.toLocaleString("fa-IR")})`;
 
         reportSection.classList.remove("hidden");
 

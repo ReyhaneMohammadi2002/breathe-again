@@ -1,10 +1,10 @@
-
 const gameState = {
     day: 1,
-    maxDays: 3,
+    maxDays: 5,
 
-    budget: 60,
-    dailyIncome: 40,
+    budget: 200,
+    initialBudget: 200,
+    dailyIncome: 0,
 
     air: 40,
     health: 65,

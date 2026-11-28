@@ -55,11 +55,14 @@ function resolveDay() {
         spent: 0
     };
 
-    // محاسبه اثر اقدامات شهردار
-    gameState.selectedActions.forEach(actionId => {
+    // محاسبه اثر اقدامات شهردار (حداکثر ۲ اقدام و بدون امکان منفی شدن بودجه)
+    const uniqueActionIds = [...new Set(gameState.selectedActions)].slice(0, gameState.maxActions);
+
+    uniqueActionIds.forEach(actionId => {
         const action = actions.find(item => item.id === actionId);
 
         if (!action) return;
+        if (report.spent + action.cost > gameState.budget) return;
 
         report.spent += action.cost;
         report.actions.push(action.name);
@@ -70,7 +73,7 @@ function resolveDay() {
         });
     });
 
-    gameState.budget -= report.spent;
+    gameState.budget = Math.max(0, gameState.budget - report.spent);
 
     applyEffects(report.actionChanges);
 
@@ -98,7 +101,6 @@ function resolveDay() {
 
 function startNextDay() {
     gameState.day++;
-    gameState.budget += gameState.dailyIncome;
     gameState.selectedActions = [];
 }
 
